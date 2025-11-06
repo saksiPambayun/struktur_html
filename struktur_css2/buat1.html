@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pembelian Bunga</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h2 class="mb-4">Form Pembelian Bunga</h2>
+      <form id="beliForm">
+        <div class="mb-3">
+          <label for="nama" class="form-label">Nama</label>
+          <input
+            type="text"
+            id="nama"
+            class="form-control"
+            placeholder="Masukkan nama"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label"
+            >Password (harus 8 karakter)</label
+          >
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Masukkan password"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="bunga" class="form-label">Pilih Bunga</label>
+          <select id="bunga" class="form-select">
+            <option value="">-- Pilih Bunga --</option>
+            <option value="mawar">Mawar - Rp 25.000</option>
+            <option value="tulip">Tulip - Rp 30.000</option>
+            <option value="anggrek">Anggrek - Rp 40.000</option>
+            <option value="melati">Melati - Rp 20.000</option>
+            <option value="matahari">Bunga Matahari - Rp 35.000</option>
+            <option value="lavender">Lavender - Rp 28.000</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success">Beli</button>
+      </form>
+      <div id="errorMsg" class="text-danger mt-3"></div>
+    </div>
+
+    <div class="container mt-5">
+      <h3>Daftar Bunga</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Nama Bunga</th>
+            <th>Asal</th>
+            <th>Harga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mawar</td>
+            <td>Asia</td>
+            <td>Rp 25.000</td>
+          </tr>
+          <tr>
+            <td>Tulip</td>
+            <td>Belanda</td>
+            <td>Rp 30.000</td>
+          </tr>
+          <tr>
+            <td>Anggrek</td>
+            <td>Indonesia</td>
+            <td>Rp 40.000</td>
+          </tr>
+          <tr>
+            <td>Melati</td>
+            <td>Asia Tenggara</td>
+            <td>Rp 20.000</td>
+          </tr>
+          <tr>
+            <td>Bunga Matahari</td>
+            <td>Amerika Utara</td>
+            <td>Rp 35.000</td>
+          </tr>
+          <tr>
+            <td>Lavender</td>
+            <td>Perancis</td>
+            <td>Rp 28.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      document
+        .getElementById("beliForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const nama = document.getElementById("nama").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const bunga = document.getElementById("bunga").value;
+          const errorMsg = document.getElementById("errorMsg");
+
+          if (nama === "") {
+            errorMsg.textContent = "Error: Nama harus diisi!";
+          } else if (password === "") {
+            errorMsg.textContent = "Error: Password harus diisi!";
+          } else if (password.length !== 8) {
+            errorMsg.textContent = "Error: Password harus tepat 8 karakter!";
+          } else if (bunga === "") {
+            errorMsg.textContent = "Error: Pilih bunga yang ingin dibeli!";
+          } else {
+            errorMsg.textContent = "✅ Pembelian berhasil!";
+          }
+        });
+    </script>
+  </body>
+</html>
